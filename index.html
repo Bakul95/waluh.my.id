@@ -3,42 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Waluh — Konten Animasi &amp; Cerita Banjar</title>
-<meta name="description" content="Waluh: konten animasi, dokumenter, dan cerita sejarah Kalimantan Selatan.">
+<title>Waluh Studio — Video Narasi AI Berbahasa Indonesia</title>
+<meta name="description" content="Waluh Studio membantu kreator Indonesia memproduksi video pendek siap unggah: voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi.">
 <style>
-  :root{--bg:#0d1b16;--card:#14261e;--gold:#e8b44a;--cream:#f5edd8;--muted:#b9c4b4}
+  :root{--bg:#0d1b16;--bg2:#12241b;--card:#16291f;--line:#24402f;--gold:#e8b44a;--cream:#f5edd8;--muted:#b9c4b4}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#1d3a2c,var(--bg));color:var(--cream);min-height:100vh}
-  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 48px;text-align:center}
-  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  h1{font-size:clamp(44px,9vw,84px);margin:24px 0 8px;color:var(--cream)}
-  h1 span{color:var(--gold)}
-  .tag{font-size:clamp(17px,3vw,22px);color:var(--muted);font-style:italic;max-width:620px;margin:0 auto}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:48px 0;text-align:left}
-  .card{background:var(--card);border:1px solid #24402f;border-radius:16px;padding:24px}
-  .card h2{font-size:20px;color:var(--gold);margin-bottom:10px}
-  .card p{color:var(--muted);line-height:1.6;font-size:15px}
-  .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .links a{color:var(--bg);background:var(--gold);text-decoration:none;font-weight:bold;padding:12px 26px;border-radius:999px}
-  .links a.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-  footer{margin-top:56px;color:var(--muted);font-size:14px}
+  body{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.65}
+  a{color:var(--gold)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .logo{font-size:24px;font-weight:800}
+  .logo span{color:var(--gold)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+  nav a:hover{color:var(--gold)}
+  .hero{text-align:center;padding:64px 0 48px;background:radial-gradient(900px 420px at 50% -10%,#1d3a2c,transparent)}
+  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 16px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:22px auto 16px;max-width:820px}
+  h1 em{color:var(--gold);font-style:normal}
+  .sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:700px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--gold);color:#141414;font-weight:700;text-decoration:none;padding:14px 30px;border-radius:999px;font-size:16px}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .note{color:var(--muted);font-size:14px;margin-top:16px}
+  section{padding:52px 0}
+  h2.sec{font-size:clamp(26px,4vw,36px);text-align:center;margin-bottom:10px}
+  p.secsub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card .ico{font-size:28px;margin-bottom:12px}
+  .card h3{font-size:19px;color:var(--gold);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:langkah}
+  .step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .step::before{counter-increment:langkah;content:counter(langkah);display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#141414;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+  .price.pop{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .price .tag{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .price h3{font-size:22px;margin:6px 0 4px}
+  .price .amount{font-size:34px;font-weight:800;margin:10px 0 2px}
+  .price .amount small{font-size:15px;color:var(--muted);font-weight:400}
+  .price ul{list-style:none;margin:18px 0 24px;flex:1}
+  .price li{color:var(--muted);font-size:15px;padding:5px 0 5px 24px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .price .btn{text-align:center}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px}
+  .faq p{color:var(--muted);margin-top:10px;font-size:15px}
+  .about{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:34px;max-width:820px;margin:0 auto}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .about p:last-child{margin-bottom:0}
+  .en{font-size:14px;border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{text-decoration:none}
+  footer .flinks{margin-bottom:12px}
+  footer .flinks a{margin:0 12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="badge">Kalimantan Selatan</div>
-  <h1>Waluh<span>.</span></h1>
-  <p class="tag">Konten animasi, dokumenter, dan cerita sejarah Banjar — dari tepian Sungai Barito untuk dunia.</p>
-  <div class="cards">
-    <div class="card"><h2>🎬 Video Animasi</h2><p>Cerita dan informasi dalam animasi vertikal berbahasa Indonesia, dibuat dengan bantuan AI.</p></div>
-    <div class="card"><h2>📜 Sejarah Banjar</h2><p>Kisah Pangeran Antasari, Intan Trisakti, Syekh Arsyad al-Banjari, dan warisan tanah Banjar lainnya.</p></div>
-    <div class="card"><h2>🌊 Sungai Barito</h2><p>Dokumenter sungai, kota seribu sungai Banjarmasin, dan kehidupan di tepian air.</p></div>
+  <header>
+    <div class="logo">Waluh<span> Studio</span></div>
+    <nav>
+      <a href="#fitur">Fitur</a><a href="#cara">Cara Kerja</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="#tentang">Tentang</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Studio Video AI · Bahasa Indonesia</div>
+    <h1>Video narasi siap unggah, dari naskah jadi <em>suara manusia</em>.</h1>
+    <p class="sub">Waluh Studio membantu kreator Indonesia memproduksi video pendek berkualitas — voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi — dalam hitungan menit, bukan jam.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio&amp;body=Halo%20Waluh%20Studio%2C%20saya%20mau%20daftar%20trial.%0A%0ANama%3A%0AChannel%2Fakun%20konten%3A%0AJenis%20video%20yang%20mau%20dibuat%3A">Daftar Trial Gratis</a>
+      <a class="btn ghost" href="#harga">Lihat Harga</a>
+    </div>
+    <p class="note">Trial dibuka bertahap lewat daftar tunggu (waitlist). Kirim email, kami kabari saat giliran Anda tiba.</p>
   </div>
-  <div class="links">
-    <a href="https://github.com/Bakul95">GitHub Bakul95</a>
-    <a class="ghost" href="https://x.com/aiwaluh">X @aiwaluh</a>
-  </div>
-  <footer>waluh.my.id — Haram Manyarah, Waja Sampai Kaputing</footer>
+
+  <section id="fitur">
+    <h2 class="sec">Kenapa Waluh Studio</h2>
+    <p class="secsub">Dibangun dari kebutuhan produksi video narasi harian kreator Indonesia — 37 gaya video yang sudah berjalan di dashboard produksi kami.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🎬</div><h3>37 gaya video siap pakai</h3><p>Sejarah lokal, fakta daerah, kuliner, wisata, iklan UMKM, dokumenter pendek, dan lainnya. Pilih gaya, isi topik, video jadi.</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>Voiceover natural Bahasa Indonesia</h3><p>Suara AI berkualitas studio dengan pilihan karakter: dokumenter tegas, narator hangat, gaya berita, gaya iklan. Suara adalah jantung video narasi — di situlah kami berinvestasi.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Subtitle otomatis</h3><p>Teks per scene yang sinkron dengan suara, siap untuk penonton yang menonton tanpa suara.</p></div>
+      <div class="card"><div class="ico">🖼️</div><h3>Footage &amp; foto bebas lisensi</h3><p>Visual public domain / Creative Commons dengan kredit tercantum, aman untuk monetisasi.</p></div>
+      <div class="card"><div class="ico">🎵</div><h3>Musik + SFX</h3><p>Latar musik dan efek suara yang mengikuti ritme video, tanpa perlu cari sendiri.</p></div>
+      <div class="card"><div class="ico">📐</div><h3>Semua rasio</h3><p>9:16 untuk TikTok/Reels/Shorts, 16:9 untuk YouTube, 1:1 untuk feed.</p></div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <h2 class="sec">Cara kerja</h2>
+    <p class="secsub">Tanpa perlu bisa edit video.</p>
+    <div class="steps">
+      <div class="step"><h3>Pilih gaya &amp; naskah</h3><p>Pilih salah satu dari 37 gaya video, lalu tulis topik atau naskah Anda.</p></div>
+      <div class="step"><h3>Pilih suara</h3><p>Waluh Studio membuat voiceover, subtitle, musik, dan visualnya dalam satu alur.</p></div>
+      <div class="step"><h3>Unduh &amp; unggah</h3><p>Unduh MP4 siap unggah, lengkap dengan caption dan hashtag.</p></div>
+    </div>
+  </section>
+
+  <section id="harga">
+    <h2 class="sec">Harga peluncuran</h2>
+    <p class="secsub">Mulai gratis, naik kelas saat produksi Anda makin rutin. Kuota mengikuti pemakaian wajar.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="tag">Coba dulu</div><h3>Trial</h3>
+        <div class="amount">Gratis</div>
+        <ul><li>3 video</li><li>Voiceover standar</li><li>Watermark kecil</li><li>Semua rasio output</li></ul>
+        <a class="btn ghost" href="mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio">Daftar Waitlist</a>
+      </div>
+      <div class="price pop">
+        <div class="tag">Paling pas kreator</div><h3>Kreator</h3>
+        <div class="amount">Rp49.000<small>/bulan</small></div>
+        <ul><li>60 video/bulan</li><li>Semua 37 gaya video</li><li>Voiceover premium, pilihan karakter suara</li><li>Tanpa watermark</li></ul>
+        <a class="btn" href="mailto:bakul@waluh.my.id?subject=Paket%20Kreator%20Waluh%20Studio">Minta Akses</a>
+      </div>
+      <div class="price">
+        <div class="tag">Produksi serius</div><h3>Pro</h3>
+        <div class="amount">Rp149.000<small>/bulan</small></div>
+        <ul><li>300 video/bulan</li><li>Prioritas render</li><li>Dubbing ke bahasa lain (roadmap)</li><li>Lisensi komersial penuh</li></ul>
+        <a class="btn ghost" href="mailto:bakul@waluh.my.id?subject=Paket%20Pro%20Waluh%20Studio">Minta Akses</a>
+      </div>
+    </div>
+    <p class="note" style="text-align:center">Paket berbayar dibuka bersamaan dengan rilis publik. Daftar waitlist sekarang untuk dapat giliran pertama.</p>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec">Pertanyaan umum</h2>
+    <p class="secsub">&nbsp;</p>
+    <div class="faq">
+      <details><summary>Apakah videonya boleh dimonetisasi?</summary><p>Boleh. Footage dan foto yang dipakai bebas lisensi (public domain / Creative Commons) dengan kredit tercantum di video. Paket Pro mencakup lisensi komersial penuh.</p></details>
+      <details><summary>Suara apa saja yang tersedia?</summary><p>Voiceover Bahasa Indonesia dengan beberapa karakter suara — dokumenter, narator hangat, berita, dan iklan. Bahasa lain menyusul lewat fitur dubbing.</p></details>
+      <details><summary>Perlu bisa edit video?</summary><p>Tidak. Pilih gaya, isi naskah, pilih suara, unduh hasilnya.</p></details>
+      <details><summary>Untuk siapa Waluh Studio?</summary><p>Kreator dewasa, UMKM, dan tim konten kecil yang memproduksi video narasi secara rutin untuk TikTok, Reels, dan YouTube Shorts.</p></details>
+      <details><summary>Bagaimana cara mulai?</summary><p>Kirim email ke <a href="mailto:bakul@waluh.my.id">bakul@waluh.my.id</a> untuk masuk daftar tunggu trial. Kami membuka akses bertahap dan mengabari Anda saat giliran tiba.</p></details>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <h2 class="sec">Tentang kami</h2>
+    <p class="secsub">&nbsp;</p>
+    <div class="about">
+      <p>Waluh Studio dibangun oleh <strong>amank</strong>, kreator dan builder independen dari Kalimantan Selatan, Indonesia. Berawal dari kebutuhan produksi video narasi harian, Waluh Studio kini memiliki 37 template gaya video dan terus dikembangkan secara bootstrapped — tanpa investor, dipakai sendiri setiap hari untuk produksi konten.</p>
+      <p>Kontak: <a href="mailto:bakul@waluh.my.id">bakul@waluh.my.id</a> · GitHub: <a href="https://github.com/Bakul95">github.com/Bakul95</a> · X: <a href="https://x.com/aiwaluh">@aiwaluh</a></p>
+      <p class="en">Waluh Studio (waluh.my.id) is an Indonesian AI video production studio for adult creators and small businesses. It turns a script into a publish-ready short video with natural Indonesian voiceover, automatic subtitles, music, and licence-free footage. Voice is the core of the product: every template is built around narration quality, and we are integrating studio-grade text-to-speech as our voice engine.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flinks">
+      <a href="mailto:bakul@waluh.my.id">bakul@waluh.my.id</a>
+      <a href="https://github.com/Bakul95">GitHub</a>
+      <a href="https://x.com/aiwaluh">X @aiwaluh</a>
+    </div>
+    <div>© 2026 Waluh Studio · waluh.my.id · Kalimantan Selatan, Indonesia</div>
+    <div style="margin-top:6px">Haram Manyarah, Waja Sampai Kaputing</div>
+  </footer>
 </div>
 </body>
 </html>
