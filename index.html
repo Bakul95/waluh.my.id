@@ -64,6 +64,26 @@
   footer a{text-decoration:none}
   footer .flinks{margin-bottom:12px}
   footer .flinks a{margin:0 12px}
+  button.btn{border:0;cursor:pointer;font-family:inherit}
+  .modal{position:fixed;inset:0;background:rgba(5,12,9,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal.open{display:flex}
+  .modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;padding:30px;max-height:92vh;overflow:auto;position:relative}
+  .modal-box h2{font-size:24px;margin-bottom:6px}
+  .modal-box .fsub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .modal-close{position:absolute;top:14px;right:16px;background:transparent;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:12px 14px;font-size:15px;font-family:inherit}
+  .field textarea{min-height:84px;resize:vertical}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .fstatus{font-size:14px;margin-top:14px;display:none}
+  .fstatus.ok{display:block;color:#8fd694}
+  .fstatus.err{display:block;color:#f0a35e}
+  .fallback{display:none;margin-top:14px;background:var(--bg2);border:1px dashed var(--gold);border-radius:12px;padding:16px;font-size:14px;color:var(--muted)}
+  .fallback.show{display:block}
+  .fallback .addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .fallback code{color:var(--cream);font-size:15px}
+  .copybtn{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -80,10 +100,10 @@
     <h1 data-i18n-html="h1">Video narasi siap unggah, dari naskah jadi <em>suara manusia</em>.</h1>
     <p class="sub"><span data-i18n="sub">Waluh Studio membantu kreator Indonesia memproduksi video pendek berkualitas — voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi — dalam hitungan menit, bukan jam.</span></p>
     <div class="cta">
-      <a class="btn" data-mail="trial" href="mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio&amp;body=Halo%20Waluh%20Studio%2C%20saya%20mau%20daftar%20trial.%0A%0ANama%3A%0AChannel%2Fakun%20konten%3A%0AJenis%20video%20yang%20mau%20dibuat%3A"><span data-i18n="cta_trial">Daftar Trial Gratis</span></a>
+      <button type="button" class="btn" data-plan="trial"><span data-i18n="cta_trial">Daftar Trial Gratis</span></button>
       <a class="btn ghost" href="#harga"><span data-i18n="cta_pricing">Lihat Harga</span></a>
     </div>
-    <p class="note"><span data-i18n="hero_note">Trial dibuka bertahap lewat daftar tunggu (waitlist). Kirim email, kami kabari saat giliran Anda tiba.</span></p>
+    <p class="note"><span data-i18n="hero_note">Trial dibuka bertahap lewat daftar tunggu (waitlist). Isi form pendaftaran, kami kabari lewat email saat giliran Anda tiba.</span></p>
   </div>
 
   <section id="fitur">
@@ -117,19 +137,19 @@
         <div class="tag"><span data-i18n="t1tag">Coba dulu</span></div><h3>Trial</h3>
         <div class="amount"><span data-i18n="free">Gratis</span></div>
         <ul><li><span data-i18n="t1a">3 video</span></li><li><span data-i18n="t1b">Voiceover standar</span></li><li><span data-i18n="t1c">Watermark kecil</span></li><li><span data-i18n="t1d">Semua rasio output</span></li></ul>
-        <a class="btn ghost" data-mail="trial2" href="mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio"><span data-i18n="waitlist">Daftar Waitlist</span></a>
+        <button type="button" class="btn ghost" data-plan="trial"><span data-i18n="waitlist">Daftar Waitlist</span></button>
       </div>
       <div class="price pop">
         <div class="tag"><span data-i18n="t2tag">Paling pas kreator</span></div><h3><span data-i18n="plan_creator">Kreator</span></h3>
         <div class="amount">Rp49.000<small><span data-i18n="per_month">/bulan</span></small></div>
         <ul><li><span data-i18n="t2a">60 video/bulan</span></li><li><span data-i18n="t2b">Semua 37 gaya video</span></li><li><span data-i18n="t2c">Voiceover premium, pilihan karakter suara</span></li><li><span data-i18n="t2d">Tanpa watermark</span></li></ul>
-        <a class="btn" data-mail="creator" href="mailto:bakul@waluh.my.id?subject=Paket%20Kreator%20Waluh%20Studio"><span data-i18n="request"><span data-i18n="request">Minta Akses</span></span></a>
+        <button type="button" class="btn" data-plan="creator"><span data-i18n="request">Minta Akses</span></button>
       </div>
       <div class="price">
         <div class="tag"><span data-i18n="t3tag">Produksi serius</span></div><h3>Pro</h3>
-        <div class="amount">Rp149.000<small>/bulan</small></div>
+        <div class="amount">Rp149.000<small><span data-i18n="per_month">/bulan</span></small></div>
         <ul><li><span data-i18n="t3a">300 video/bulan</span></li><li><span data-i18n="t3b">Prioritas render</span></li><li><span data-i18n="t3c">Dubbing ke bahasa lain (roadmap)</span></li><li><span data-i18n="t3d">Lisensi komersial penuh</span></li></ul>
-        <a class="btn ghost" data-mail="pro" href="mailto:bakul@waluh.my.id?subject=Paket%20Pro%20Waluh%20Studio"><span data-i18n="request">Minta Akses</span></a>
+        <button type="button" class="btn ghost" data-plan="pro"><span data-i18n="request">Minta Akses</span></button>
       </div>
     </div>
     <p class="note" style="text-align:center"><span data-i18n="price_note">Paket berbayar dibuka bersamaan dengan rilis publik. Daftar waitlist sekarang untuk dapat giliran pertama.</span></p>
@@ -143,7 +163,7 @@
       <details><summary><span data-i18n="q2">Suara apa saja yang tersedia?</span></summary><p><span data-i18n="a2">Voiceover Bahasa Indonesia dengan beberapa karakter suara — dokumenter, narator hangat, berita, dan iklan. Bahasa lain menyusul lewat fitur dubbing.</span></p></details>
       <details><summary><span data-i18n="q3">Perlu bisa edit video?</span></summary><p><span data-i18n="a3">Tidak. Pilih gaya, isi naskah, pilih suara, unduh hasilnya.</span></p></details>
       <details><summary><span data-i18n="q4">Untuk siapa Waluh Studio?</span></summary><p><span data-i18n="a4">Kreator dewasa, UMKM, dan tim konten kecil yang memproduksi video narasi secara rutin untuk TikTok, Reels, dan YouTube Shorts.</span></p></details>
-      <details><summary><span data-i18n="q5">Bagaimana cara mulai?</span></summary><p data-i18n-html="a5">Kirim email ke <a href="mailto:bakul@waluh.my.id">bakul@waluh.my.id</a> untuk masuk daftar tunggu trial. Kami membuka akses bertahap dan mengabari Anda saat giliran tiba.</p></details>
+      <details><summary><span data-i18n="q5">Bagaimana cara mulai?</span></summary><p data-i18n-html="a5">Isi form pendaftaran di halaman ini untuk masuk daftar tunggu trial. Kami membuka akses bertahap dan mengabari Anda saat giliran tiba.</p></details>
     </div>
   </section>
 
@@ -168,12 +188,41 @@
   </footer>
 </div>
 
+
+<div class="modal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <h2 id="form-title"><span data-i18n="form_title">Daftar akses Waluh Studio</span></h2>
+    <p class="fsub"><span data-i18n="form_sub">Akses dibuka bertahap lewat daftar tunggu. Isi form ini, kami kabari lewat email saat giliran Anda tiba.</span></p>
+    <form id="signup-form" novalidate>
+      <div class="field"><label for="f-name"><span data-i18n="f_name">Nama</span></label>
+        <input id="f-name" name="name" type="text" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Nama Anda"></div>
+      <div class="field"><label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" required autocomplete="email" data-i18n-ph="f_email_ph" placeholder="nama@email.com"></div>
+      <div class="field"><label for="f-plan"><span data-i18n="f_plan">Pilihan paket</span></label>
+        <select id="f-plan" name="plan">
+          <option value="trial">Trial</option>
+          <option value="creator" data-i18n="plan_creator">Kreator</option>
+          <option value="pro">Pro</option>
+        </select></div>
+      <div class="field"><label for="f-msg"><span data-i18n="f_msg">Pesan singkat (opsional)</span></label>
+        <textarea id="f-msg" name="message" data-i18n-ph="f_msg_ph" placeholder="Channel/akun konten dan jenis video yang mau dibuat"></textarea></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn" id="f-submit" style="width:100%"><span data-i18n="f_submit">Kirim Pendaftaran</span></button>
+      <p class="fstatus" id="f-status" role="status"></p>
+      <div class="fallback" id="f-fallback">
+        <span data-i18n="f_notready">Pendaftaran email langsung sedang disiapkan, jadi form ini belum bisa mengirim. Silakan hubungi kami di alamat berikut:</span>
+        <div class="addr"><code>bakul@waluh.my.id</code><button type="button" class="copybtn" id="copy-email"><span data-i18n="f_copy">Salin alamat</span></button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-var I18N={id:{"badge": "Studio Video AI · Bahasa Indonesia", "h1": "Video narasi siap unggah, dari naskah jadi <em>suara manusia</em>.", "sub": "Waluh Studio membantu kreator Indonesia memproduksi video pendek berkualitas — voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi — dalam hitungan menit, bukan jam.", "cta_trial": "Daftar Trial Gratis", "cta_pricing": "Lihat Harga", "hero_note": "Trial dibuka bertahap lewat daftar tunggu (waitlist). Kirim email, kami kabari saat giliran Anda tiba.", "feat_h": "Kenapa Waluh Studio", "feat_sub": "Dibangun dari kebutuhan produksi video narasi harian kreator Indonesia — 37 gaya video yang sudah berjalan di dashboard produksi kami.", "f1h": "37 gaya video siap pakai", "f1p": "Sejarah lokal, fakta daerah, kuliner, wisata, iklan UMKM, dokumenter pendek, dan lainnya. Pilih gaya, isi topik, video jadi.", "f2h": "Voiceover natural Bahasa Indonesia", "f2p": "Suara AI berkualitas studio dengan pilihan karakter: dokumenter tegas, narator hangat, gaya berita, gaya iklan. Suara adalah jantung video narasi — di situlah kami berinvestasi.", "f3h": "Subtitle otomatis", "f3p": "Teks per scene yang sinkron dengan suara, siap untuk penonton yang menonton tanpa suara.", "f4h": "Footage &amp; foto bebas lisensi", "f4p": "Visual public domain / Creative Commons dengan kredit tercantum, aman untuk monetisasi.", "f5h": "Musik + SFX", "f5p": "Latar musik dan efek suara yang mengikuti ritme video, tanpa perlu cari sendiri.", "f6h": "Semua rasio", "f6p": "9:16 untuk TikTok/Reels/Shorts, 16:9 untuk YouTube, 1:1 untuk feed.", "how_h": "Cara kerja", "how_sub": "Tanpa perlu bisa edit video.", "s1h": "Pilih gaya &amp; naskah", "s1p": "Pilih salah satu dari 37 gaya video, lalu tulis topik atau naskah Anda.", "s2h": "Pilih suara", "s2p": "Waluh Studio membuat voiceover, subtitle, musik, dan visualnya dalam satu alur.", "s3h": "Unduh &amp; unggah", "s3p": "Unduh MP4 siap unggah, lengkap dengan caption dan hashtag.", "price_h": "Harga peluncuran", "price_sub": "Mulai gratis, naik kelas saat produksi Anda makin rutin. Kuota mengikuti pemakaian wajar.", "t1tag": "Coba dulu", "free": "Gratis", "t1a": "3 video", "t1b": "Voiceover standar", "t1c": "Watermark kecil", "t1d": "Semua rasio output", "waitlist": "Daftar Waitlist", "t2tag": "Paling pas kreator", "per_month": "/bulan", "t2a": "60 video/bulan", "t2b": "Semua 37 gaya video", "t2c": "Voiceover premium, pilihan karakter suara", "t2d": "Tanpa watermark", "request": "Minta Akses", "t3tag": "Produksi serius", "t3a": "300 video/bulan", "t3b": "Prioritas render", "t3c": "Dubbing ke bahasa lain (roadmap)", "t3d": "Lisensi komersial penuh", "price_note": "Paket berbayar dibuka bersamaan dengan rilis publik. Daftar waitlist sekarang untuk dapat giliran pertama.", "faq_h": "Pertanyaan umum", "q1": "Apakah videonya boleh dimonetisasi?", "a1": "Boleh. Footage dan foto yang dipakai bebas lisensi (public domain / Creative Commons) dengan kredit tercantum di video. Paket Pro mencakup lisensi komersial penuh.", "q2": "Suara apa saja yang tersedia?", "a2": "Voiceover Bahasa Indonesia dengan beberapa karakter suara — dokumenter, narator hangat, berita, dan iklan. Bahasa lain menyusul lewat fitur dubbing.", "q3": "Perlu bisa edit video?", "a3": "Tidak. Pilih gaya, isi naskah, pilih suara, unduh hasilnya.", "q4": "Untuk siapa Waluh Studio?", "a4": "Kreator dewasa, UMKM, dan tim konten kecil yang memproduksi video narasi secara rutin untuk TikTok, Reels, dan YouTube Shorts.", "q5": "Bagaimana cara mulai?", "about_h": "Tentang kami", "about_p": "Waluh Studio dibangun oleh <strong>amank</strong>, kreator dan builder independen dari Kalimantan Selatan, Indonesia. Berawal dari kebutuhan produksi video narasi harian, Waluh Studio kini memiliki 37 template gaya video dan terus dikembangkan secara bootstrapped — tanpa investor, dipakai sendiri setiap hari untuk produksi konten.", "nav_features": "Fitur", "nav_how": "Cara Kerja", "nav_pricing": "Harga", "nav_faq": "FAQ", "nav_about": "Tentang", "a5": "Kirim email ke <a href=\"mailto:bakul@waluh.my.id\">bakul@waluh.my.id</a> untuk masuk daftar tunggu trial. Kami membuka akses bertahap dan mengabari Anda saat giliran tiba.", "contact": "Kontak", "plan_creator": "Kreator", "location": "Kalimantan Selatan, Indonesia", "summary": "Waluh Studio (waluh.my.id) adalah studio produksi video AI Indonesia untuk kreator dewasa dan UMKM. Naskah diubah menjadi video pendek siap unggah dengan voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi. Suara adalah inti produk: setiap template dibangun di sekitar kualitas narasi, dan kami sedang mengintegrasikan text-to-speech berkualitas studio sebagai mesin suara kami."},en:{"nav_features": "Features", "nav_how": "How It Works", "nav_pricing": "Pricing", "nav_faq": "FAQ", "nav_about": "About", "badge": "AI Video Studio · Indonesian Language", "h1": "Publish-ready narration videos, from script to <em>human voice</em>.", "sub": "Waluh Studio helps Indonesian creators produce quality short videos — natural Indonesian voiceover, automatic subtitles, music, and licence-free footage — in minutes, not hours.", "cta_trial": "Start Free Trial", "cta_pricing": "See Pricing", "hero_note": "The trial opens in stages through a waitlist. Send us an email and we will let you know when your turn comes.", "feat_h": "Why Waluh Studio", "feat_sub": "Built from the daily narration-video production needs of Indonesian creators — 37 video styles already running in our production dashboard.", "f1h": "37 ready-to-use video styles", "f1p": "Local history, regional facts, food, travel, small-business ads, short documentaries, and more. Pick a style, enter a topic, and the video is done.", "f2h": "Natural Indonesian voiceover", "f2p": "Studio-quality AI voices with character options: firm documentary, warm narrator, news style, ad style. Voice is the heart of a narration video — that is where we invest.", "f3h": "Automatic subtitles", "f3p": "Per-scene text synced with the voice, ready for viewers watching on mute.", "f4h": "Licence-free footage & photos", "f4p": "Public domain / Creative Commons visuals with credit included, safe for monetisation.", "f5h": "Music + SFX", "f5p": "Background music and sound effects that follow the rhythm of the video, no hunting required.", "f6h": "Every aspect ratio", "f6p": "9:16 for TikTok/Reels/Shorts, 16:9 for YouTube, 1:1 for the feed.", "how_h": "How it works", "how_sub": "No video editing skills needed.", "s1h": "Pick a style & script", "s1p": "Choose one of 37 video styles, then write your topic or script.", "s2h": "Pick a voice", "s2p": "Waluh Studio creates the voiceover, subtitles, music, and visuals in one flow.", "s3h": "Download & publish", "s3p": "Download a publish-ready MP4, complete with caption and hashtags.", "price_h": "Launch pricing", "price_sub": "Start free, upgrade as your production becomes routine. Quotas follow fair use.", "t1tag": "Try it first", "free": "Free", "t1a": "3 videos", "t1b": "Standard voiceover", "t1c": "Small watermark", "t1d": "All output ratios", "waitlist": "Join the Waitlist", "t2tag": "Best for creators", "per_month": "/month", "t2a": "60 videos/month", "t2b": "All 37 video styles", "t2c": "Premium voiceover, voice character options", "t2d": "No watermark", "request": "Request Access", "t3tag": "Serious production", "t3a": "300 videos/month", "t3b": "Render priority", "t3c": "Dubbing into other languages (roadmap)", "t3d": "Full commercial licence", "price_note": "Paid plans open together with the public release. Join the waitlist now to get first access.", "faq_h": "Frequently asked questions", "q1": "Can the videos be monetised?", "a1": "Yes. The footage and photos used are licence-free (public domain / Creative Commons) with credit included in the video. The Pro plan includes a full commercial licence.", "q2": "Which voices are available?", "a2": "Indonesian voiceover with several voice characters — documentary, warm narrator, news, and advertising. Other languages will follow through the dubbing feature.", "q3": "Do I need video editing skills?", "a3": "No. Pick a style, enter your script, choose a voice, download the result.", "q4": "Who is Waluh Studio for?", "a4": "Adult creators, small businesses, and small content teams producing narration videos regularly for TikTok, Reels, and YouTube Shorts.", "q5": "How do I get started?", "a5": "Email <a href=\"mailto:bakul@waluh.my.id\">bakul@waluh.my.id</a> to join the trial waitlist. We open access in stages and will let you know when your turn comes.", "about_h": "About us", "about_p": "Waluh Studio is built by <strong>amank</strong>, an independent creator and builder from South Kalimantan, Indonesia. It started from a daily need to produce narration videos; Waluh Studio now has 37 video style templates and keeps growing bootstrapped — no investors, used every day for our own content production.", "contact": "Contact", "plan_creator": "Creator", "location": "South Kalimantan, Indonesia", "summary": "Waluh Studio (waluh.my.id) is an Indonesian AI video production studio for adult creators and small businesses. It turns a script into a publish-ready short video with natural Indonesian voiceover, automatic subtitles, music, and licence-free footage. Voice is the core of the product: every template is built around narration quality, and we are integrating studio-grade text-to-speech as our voice engine."}};
+var I18N={id:{"badge": "Studio Video AI · Bahasa Indonesia", "h1": "Video narasi siap unggah, dari naskah jadi <em>suara manusia</em>.", "sub": "Waluh Studio membantu kreator Indonesia memproduksi video pendek berkualitas — voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi — dalam hitungan menit, bukan jam.", "cta_trial": "Daftar Trial Gratis", "cta_pricing": "Lihat Harga", "hero_note": "Trial dibuka bertahap lewat daftar tunggu (waitlist). Isi form pendaftaran, kami kabari lewat email saat giliran Anda tiba.", "feat_h": "Kenapa Waluh Studio", "feat_sub": "Dibangun dari kebutuhan produksi video narasi harian kreator Indonesia — 37 gaya video yang sudah berjalan di dashboard produksi kami.", "f1h": "37 gaya video siap pakai", "f1p": "Sejarah lokal, fakta daerah, kuliner, wisata, iklan UMKM, dokumenter pendek, dan lainnya. Pilih gaya, isi topik, video jadi.", "f2h": "Voiceover natural Bahasa Indonesia", "f2p": "Suara AI berkualitas studio dengan pilihan karakter: dokumenter tegas, narator hangat, gaya berita, gaya iklan. Suara adalah jantung video narasi — di situlah kami berinvestasi.", "f3h": "Subtitle otomatis", "f3p": "Teks per scene yang sinkron dengan suara, siap untuk penonton yang menonton tanpa suara.", "f4h": "Footage &amp; foto bebas lisensi", "f4p": "Visual public domain / Creative Commons dengan kredit tercantum, aman untuk monetisasi.", "f5h": "Musik + SFX", "f5p": "Latar musik dan efek suara yang mengikuti ritme video, tanpa perlu cari sendiri.", "f6h": "Semua rasio", "f6p": "9:16 untuk TikTok/Reels/Shorts, 16:9 untuk YouTube, 1:1 untuk feed.", "how_h": "Cara kerja", "how_sub": "Tanpa perlu bisa edit video.", "s1h": "Pilih gaya &amp; naskah", "s1p": "Pilih salah satu dari 37 gaya video, lalu tulis topik atau naskah Anda.", "s2h": "Pilih suara", "s2p": "Waluh Studio membuat voiceover, subtitle, musik, dan visualnya dalam satu alur.", "s3h": "Unduh &amp; unggah", "s3p": "Unduh MP4 siap unggah, lengkap dengan caption dan hashtag.", "price_h": "Harga peluncuran", "price_sub": "Mulai gratis, naik kelas saat produksi Anda makin rutin. Kuota mengikuti pemakaian wajar.", "t1tag": "Coba dulu", "free": "Gratis", "t1a": "3 video", "t1b": "Voiceover standar", "t1c": "Watermark kecil", "t1d": "Semua rasio output", "waitlist": "Daftar Waitlist", "t2tag": "Paling pas kreator", "per_month": "/bulan", "t2a": "60 video/bulan", "t2b": "Semua 37 gaya video", "t2c": "Voiceover premium, pilihan karakter suara", "t2d": "Tanpa watermark", "request": "Minta Akses", "t3tag": "Produksi serius", "t3a": "300 video/bulan", "t3b": "Prioritas render", "t3c": "Dubbing ke bahasa lain (roadmap)", "t3d": "Lisensi komersial penuh", "price_note": "Paket berbayar dibuka bersamaan dengan rilis publik. Daftar waitlist sekarang untuk dapat giliran pertama.", "faq_h": "Pertanyaan umum", "q1": "Apakah videonya boleh dimonetisasi?", "a1": "Boleh. Footage dan foto yang dipakai bebas lisensi (public domain / Creative Commons) dengan kredit tercantum di video. Paket Pro mencakup lisensi komersial penuh.", "q2": "Suara apa saja yang tersedia?", "a2": "Voiceover Bahasa Indonesia dengan beberapa karakter suara — dokumenter, narator hangat, berita, dan iklan. Bahasa lain menyusul lewat fitur dubbing.", "q3": "Perlu bisa edit video?", "a3": "Tidak. Pilih gaya, isi naskah, pilih suara, unduh hasilnya.", "q4": "Untuk siapa Waluh Studio?", "a4": "Kreator dewasa, UMKM, dan tim konten kecil yang memproduksi video narasi secara rutin untuk TikTok, Reels, dan YouTube Shorts.", "q5": "Bagaimana cara mulai?", "about_h": "Tentang kami", "about_p": "Waluh Studio dibangun oleh <strong>amank</strong>, kreator dan builder independen dari Kalimantan Selatan, Indonesia. Berawal dari kebutuhan produksi video narasi harian, Waluh Studio kini memiliki 37 template gaya video dan terus dikembangkan secara bootstrapped — tanpa investor, dipakai sendiri setiap hari untuk produksi konten.", "nav_features": "Fitur", "nav_how": "Cara Kerja", "nav_pricing": "Harga", "nav_faq": "FAQ", "nav_about": "Tentang", "a5": "Isi form pendaftaran di halaman ini untuk masuk daftar tunggu trial. Kami membuka akses bertahap dan mengabari Anda lewat email saat giliran tiba.", "contact": "Kontak", "plan_creator": "Kreator", "location": "Kalimantan Selatan, Indonesia", "summary": "Waluh Studio (waluh.my.id) adalah studio produksi video AI Indonesia untuk kreator dewasa dan UMKM. Naskah diubah menjadi video pendek siap unggah dengan voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi. Suara adalah inti produk: setiap template dibangun di sekitar kualitas narasi, dan kami sedang mengintegrasikan text-to-speech berkualitas studio sebagai mesin suara kami.", "form_title": "Daftar akses Waluh Studio", "form_sub": "Akses dibuka bertahap lewat daftar tunggu. Isi form ini, kami kabari lewat email saat giliran Anda tiba.", "f_name": "Nama", "f_name_ph": "Nama Anda", "f_email_ph": "nama@email.com", "f_plan": "Pilihan paket", "f_msg": "Pesan singkat (opsional)", "f_msg_ph": "Channel/akun konten dan jenis video yang mau dibuat", "f_submit": "Kirim Pendaftaran", "f_sending": "Mengirim…", "f_success": "Pendaftaran terkirim. Terima kasih — kami kabari lewat email saat giliran Anda tiba.", "f_error": "Gagal mengirim. Coba lagi sebentar lagi, atau hubungi bakul@waluh.my.id.", "f_invalid": "Periksa lagi nama dan alamat email Anda.", "f_notready": "Pendaftaran email langsung sedang disiapkan, jadi form ini belum bisa mengirim. Silakan hubungi kami di alamat berikut:", "f_copy": "Salin alamat", "f_copied": "Tersalin ✓"},en:{"nav_features": "Features", "nav_how": "How It Works", "nav_pricing": "Pricing", "nav_faq": "FAQ", "nav_about": "About", "badge": "AI Video Studio · Indonesian Language", "h1": "Publish-ready narration videos, from script to <em>human voice</em>.", "sub": "Waluh Studio helps Indonesian creators produce quality short videos — natural Indonesian voiceover, automatic subtitles, music, and licence-free footage — in minutes, not hours.", "cta_trial": "Start Free Trial", "cta_pricing": "See Pricing", "hero_note": "The trial opens in stages through a waitlist. Fill in the registration form and we will email you when your turn comes.", "feat_h": "Why Waluh Studio", "feat_sub": "Built from the daily narration-video production needs of Indonesian creators — 37 video styles already running in our production dashboard.", "f1h": "37 ready-to-use video styles", "f1p": "Local history, regional facts, food, travel, small-business ads, short documentaries, and more. Pick a style, enter a topic, and the video is done.", "f2h": "Natural Indonesian voiceover", "f2p": "Studio-quality AI voices with character options: firm documentary, warm narrator, news style, ad style. Voice is the heart of a narration video — that is where we invest.", "f3h": "Automatic subtitles", "f3p": "Per-scene text synced with the voice, ready for viewers watching on mute.", "f4h": "Licence-free footage & photos", "f4p": "Public domain / Creative Commons visuals with credit included, safe for monetisation.", "f5h": "Music + SFX", "f5p": "Background music and sound effects that follow the rhythm of the video, no hunting required.", "f6h": "Every aspect ratio", "f6p": "9:16 for TikTok/Reels/Shorts, 16:9 for YouTube, 1:1 for the feed.", "how_h": "How it works", "how_sub": "No video editing skills needed.", "s1h": "Pick a style & script", "s1p": "Choose one of 37 video styles, then write your topic or script.", "s2h": "Pick a voice", "s2p": "Waluh Studio creates the voiceover, subtitles, music, and visuals in one flow.", "s3h": "Download & publish", "s3p": "Download a publish-ready MP4, complete with caption and hashtags.", "price_h": "Launch pricing", "price_sub": "Start free, upgrade as your production becomes routine. Quotas follow fair use.", "t1tag": "Try it first", "free": "Free", "t1a": "3 videos", "t1b": "Standard voiceover", "t1c": "Small watermark", "t1d": "All output ratios", "waitlist": "Join the Waitlist", "t2tag": "Best for creators", "per_month": "/month", "t2a": "60 videos/month", "t2b": "All 37 video styles", "t2c": "Premium voiceover, voice character options", "t2d": "No watermark", "request": "Request Access", "t3tag": "Serious production", "t3a": "300 videos/month", "t3b": "Render priority", "t3c": "Dubbing into other languages (roadmap)", "t3d": "Full commercial licence", "price_note": "Paid plans open together with the public release. Join the waitlist now to get first access.", "faq_h": "Frequently asked questions", "q1": "Can the videos be monetised?", "a1": "Yes. The footage and photos used are licence-free (public domain / Creative Commons) with credit included in the video. The Pro plan includes a full commercial licence.", "q2": "Which voices are available?", "a2": "Indonesian voiceover with several voice characters — documentary, warm narrator, news, and advertising. Other languages will follow through the dubbing feature.", "q3": "Do I need video editing skills?", "a3": "No. Pick a style, enter your script, choose a voice, download the result.", "q4": "Who is Waluh Studio for?", "a4": "Adult creators, small businesses, and small content teams producing narration videos regularly for TikTok, Reels, and YouTube Shorts.", "q5": "How do I get started?", "a5": "Fill in the registration form on this page to join the trial waitlist. We open access in stages and will email you when your turn comes.", "about_h": "About us", "about_p": "Waluh Studio is built by <strong>amank</strong>, an independent creator and builder from South Kalimantan, Indonesia. It started from a daily need to produce narration videos; Waluh Studio now has 37 video style templates and keeps growing bootstrapped — no investors, used every day for our own content production.", "contact": "Contact", "plan_creator": "Creator", "location": "South Kalimantan, Indonesia", "summary": "Waluh Studio (waluh.my.id) is an Indonesian AI video production studio for adult creators and small businesses. It turns a script into a publish-ready short video with natural Indonesian voiceover, automatic subtitles, music, and licence-free footage. Voice is the core of the product: every template is built around narration quality, and we are integrating studio-grade text-to-speech as our voice engine.", "form_title": "Request Waluh Studio access", "form_sub": "Access opens in stages through a waitlist. Fill in this form and we will email you when your turn comes.", "f_name": "Name", "f_name_ph": "Your name", "f_email_ph": "name@email.com", "f_plan": "Plan", "f_msg": "Short message (optional)", "f_msg_ph": "Your content channel/account and the type of video you want to make", "f_submit": "Submit Registration", "f_sending": "Sending…", "f_success": "Registration sent. Thank you — we will email you when your turn comes.", "f_error": "Sending failed. Please try again shortly, or contact bakul@waluh.my.id.", "f_invalid": "Please check your name and email address.", "f_notready": "Direct email registration is being set up, so this form cannot send yet. Please reach us at:", "f_copy": "Copy address", "f_copied": "Copied ✓"}};
 var META={id:{title:'Waluh Studio — Video Narasi AI Berbahasa Indonesia',desc:'Waluh Studio membantu kreator Indonesia memproduksi video pendek siap unggah: voiceover natural Bahasa Indonesia, subtitle otomatis, musik, dan footage bebas lisensi.'},
 en:{title:'Waluh Studio — Indonesian AI Narration Videos',desc:'Waluh Studio helps Indonesian creators produce publish-ready short videos: natural Indonesian voiceover, automatic subtitles, music, and licence-free footage.'}};
-var MAIL={id:{trial:'mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio&body=Halo%20Waluh%20Studio%2C%20saya%20mau%20daftar%20trial.%0A%0ANama%3A%0AChannel%2Fakun%20konten%3A%0AJenis%20video%20yang%20mau%20dibuat%3A',trial2:'mailto:bakul@waluh.my.id?subject=Daftar%20Trial%20Waluh%20Studio',creator:'mailto:bakul@waluh.my.id?subject=Paket%20Kreator%20Waluh%20Studio',pro:'mailto:bakul@waluh.my.id?subject=Paket%20Pro%20Waluh%20Studio'},
-en:{trial:'mailto:bakul@waluh.my.id?subject=Waluh%20Studio%20Trial%20Signup&body=Hello%20Waluh%20Studio%2C%20I%20would%20like%20to%20join%20the%20trial.%0A%0AName%3A%0AContent%20channel%2Faccount%3A%0AType%20of%20video%20I%20want%20to%20make%3A',trial2:'mailto:bakul@waluh.my.id?subject=Waluh%20Studio%20Trial%20Signup',creator:'mailto:bakul@waluh.my.id?subject=Waluh%20Studio%20Creator%20Plan',pro:'mailto:bakul@waluh.my.id?subject=Waluh%20Studio%20Pro%20Plan'}};
+var currentLang='id';
 function setLang(l){
   if(l!=='en')l='id';
   document.documentElement.lang=l;
@@ -181,7 +230,8 @@ function setLang(l){
   var m=document.querySelector('meta[name=description]'); if(m)m.setAttribute('content',META[l].desc);
   document.querySelectorAll('[data-i18n]').forEach(function(el){var v=I18N[l][el.getAttribute('data-i18n')]; if(v!=null)el.innerHTML=v;});
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){var v=I18N[l][el.getAttribute('data-i18n-html')]; if(v!=null)el.innerHTML=v;});
-  document.querySelectorAll('[data-mail]').forEach(function(el){var v=MAIL[l][el.getAttribute('data-mail')]; if(v)el.setAttribute('href',v);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var v=I18N[l][el.getAttribute('data-i18n-ph')]; if(v!=null)el.setAttribute('placeholder',v);});
+  currentLang=l;
   document.getElementById('btn-id').className=(l==='id'?'on':'');
   document.getElementById('btn-en').className=(l==='en'?'on':'');
   try{localStorage.setItem('waluh-lang',l);}catch(e){}
@@ -190,6 +240,79 @@ document.getElementById('btn-id').addEventListener('click',function(){setLang('i
 document.getElementById('btn-en').addEventListener('click',function(){setLang('en');});
 var saved='id'; try{saved=localStorage.getItem('waluh-lang')||'id';}catch(e){}
 setLang(saved);
+
+/* === Konfigurasi form pendaftaran (Web3Forms) ===
+   Isi access key publik dari akun Web3Forms (daftar pakai bakul@waluh.my.id)
+   di antara tanda kutip di bawah ini. Selama kosong, form menampilkan
+   pesan jujur + alamat email yang bisa disalin, tanpa mengirim apa pun. */
+const WEB3FORMS_ACCESS_KEY = "";
+
+var PLAN_LABEL={id:{trial:'Trial',creator:'Kreator',pro:'Pro'},en:{trial:'Trial',creator:'Creator',pro:'Pro'}};
+var modal=document.getElementById('signup-modal');
+function openForm(plan){
+  document.getElementById('f-plan').value=plan||'trial';
+  document.getElementById('f-status').className='fstatus';
+  document.getElementById('f-fallback').className='fallback';
+  modal.className='modal open';
+  document.getElementById('f-name').focus();
+}
+function closeForm(){modal.className='modal';}
+document.querySelectorAll('[data-plan]').forEach(function(el){
+  el.addEventListener('click',function(){openForm(el.getAttribute('data-plan'));});
+});
+document.getElementById('modal-close').addEventListener('click',closeForm);
+modal.addEventListener('click',function(e){if(e.target===modal)closeForm();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeForm();});
+document.getElementById('copy-email').addEventListener('click',function(){
+  var btn=this;
+  function done(){btn.innerHTML=I18N[currentLang].f_copied;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText('bakul@waluh.my.id').then(done).catch(function(){});
+  }
+});
+document.getElementById('signup-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=I18N[currentLang];
+  var status=document.getElementById('f-status');
+  var name=document.getElementById('f-name').value.trim();
+  var email=document.getElementById('f-email').value.trim();
+  var plan=document.getElementById('f-plan').value;
+  var msg=document.getElementById('f-msg').value.trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.className='fstatus err'; status.textContent=t.f_invalid; return;
+  }
+  if(!WEB3FORMS_ACCESS_KEY){
+    status.className='fstatus';
+    document.getElementById('f-fallback').className='fallback show';
+    return;
+  }
+  var submitBtn=document.getElementById('f-submit');
+  submitBtn.disabled=true;
+  status.className='fstatus ok'; status.textContent=t.f_sending;
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      access_key:WEB3FORMS_ACCESS_KEY,
+      subject:(currentLang==='en'?'Waluh Studio waitlist — ':'Daftar tunggu Waluh Studio — ')+PLAN_LABEL[currentLang][plan],
+      from_name:'Waluh Studio (waluh.my.id)',
+      name:name, email:email, plan:PLAN_LABEL[currentLang][plan], message:msg,
+      botcheck:document.querySelector('input[name=botcheck]').checked
+    })
+  }).then(function(r){return r.json();}).then(function(data){
+    submitBtn.disabled=false;
+    if(data&&data.success){
+      status.className='fstatus ok'; status.textContent=t.f_success;
+      document.getElementById('signup-form').reset();
+      document.getElementById('f-plan').value=plan;
+    }else{
+      status.className='fstatus err'; status.textContent=t.f_error;
+    }
+  }).catch(function(){
+    submitBtn.disabled=false;
+    status.className='fstatus err'; status.textContent=t.f_error;
+  });
+});
 </script>
 </body>
 </html>
